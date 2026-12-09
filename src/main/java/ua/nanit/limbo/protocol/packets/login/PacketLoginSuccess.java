@@ -55,6 +55,9 @@ public class PacketLoginSuccess implements PacketOut {
         if (version.moreOrEqual(Version.V26_2)) {
             msg.writeUuid(this.sessionId);
         }
+        if (version.moreOrEqual(Version.V26_4)) {
+            msg.writeByte(0); // connection options: no encryption, no compression
+        }
     }
 
     @Override
